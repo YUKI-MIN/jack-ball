@@ -31,6 +31,6 @@ function pose(el,i){el.style.backgroundPosition=(i%3*50)+'% '+(i>2?100:0)+'%'}
 let timer;function wave(){clearInterval(timer);let seq=reduced.matches?[4]:[0,1,2,3,4,5,4,3,4,5,4,3,4];timer=setInterval(()=>{pose($('#jack span'),seq.shift());if(!seq.length)clearInterval(timer)},112)}
 $('#play').onclick=$('#jack').onclick=wave;
 ['Oops','Wait…','Aha!'].forEach((s,i)=>{let b=document.createElement('button');b.innerHTML='<span class=sprite></span>'+s;$('.faces').append(b);pose(b.firstChild,[0,4,5][i]);b.onclick=()=>{$('#story').textContent=['“I only closed my eyes for five minutes.”','“Wasn’t the sun right there?”','“Perfect. It’s bedtime again.”'][i];$('output').textContent='0'+(i+1)+' / 03'}})
-</script></html>
+</script><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "bbfc2c8782e74e77b746c18a34a7ab49"}'></script></html>
 
 
