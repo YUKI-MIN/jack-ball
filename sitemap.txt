@@ -6,3 +6,5 @@ https://yuki-min.github.io/jack-ball/coloring.html
 https://yuki-min.github.io/jack-ball/birthday/
 https://yuki-min.github.io/jack-ball/shapes.html
 https://yuki-min.github.io/jack-ball/arrows.html
+https://yuki-min.github.io/jack-ball/tracks.html
+https://yuki-min.github.io/jack-ball/shadows.html
