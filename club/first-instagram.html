@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Jack Ball Play Club | Eight free weeks of family games</title><meta name="description" content="32 free English and Japanese games for ages 4–7. Count fireflies, solve animal riddles and print four family activity sheets. No sign-up."><link rel="canonical" href="https://yuki-min.github.io/jack-ball/club/">
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:20px;width:min(100%,950px);background:#fffaef;color:#29183f;font:17px/1.55 system-ui}header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:12px}a{color:inherit;font-weight:700}header{font-size:15px;margin-bottom:18px}section{padding:5%;background:radial-gradient(circle at 80% 40%,#764593,#2e174d 60%);color:white;border-radius:30px;display:flex;align-items:center;justify-content:space-between}section img{width:26%;max-height:215px;object-fit:contain}h1{font:normal clamp(36px,7vw,76px)/1 Georgia;margin:14px 0;color:#ffde86}small{font-size:13px;font-weight:bold;letter-spacing:1px}button{font:bold 16px/1.5 system-ui;cursor:pointer;border:none;border-radius:17px;background:#efe7fa;color:#281840;padding:14px 18px}button.active,button:hover,#next{background:#ffd269}button:disabled{cursor:default}nav{display:grid;grid-template-columns:repeat(4,1fr);margin:22px 0;align-items:stretch}nav button{flex:1;padding:13px 4px}article{background:white;border:1px solid #eadbcb;padding:5%;border-radius:24px}h2{margin:8px 0;font-size:clamp(23px,4vw,34px);line-height:1.2}#art{padding:24px 10px;background:#221939;color:#ffdf77;font-size:clamp(20px,5vw,39px);border-radius:16px;text-align:center;margin:22px 0}#opts{display:flex;flex-wrap:wrap;gap:10px}#opts button{flex:auto;font-size:19px}#result{color:#046855;font-weight:700;margin:15px 0}footer,details{margin-top:22px;font-size:15px}summary{font-weight:bold;cursor:pointer}#paper{display:none}.row{flex-wrap:wrap}button:focus-visible{outline:4px solid #3975bf}
+@media(max-width:610px){nav{display:grid;grid-template-columns:1fr 1fr;gap:7px}body{padding:12px}section{font-size:14px}section img{width:22%}nav button{font-size:14px}#opts button{font-size:16px}}
+@page{margin:12mm}@media print{body>*:not(#paper){display:none!important}body{width:auto;margin:0;padding:0;color:black;font:14px/1.3 system-ui}#paper{display:block}#paper main+main{break-before:page}#paper h2{font-size:17px}#paper p{margin:4px 0}#paper div{padding:10px 0 18px;border-bottom:1px dashed;font-size:19px}#paper aside{margin:20px 0}}
+</style>
+<header><a href="../">JACK BALL</a><a href="../coloring.html">Free coloring / ぬりえ</a></header>
+<section><div><small>AGES 4–7　 /　 FREE • 無料</small><h1>Play Club</h1>Eight weeks, thirty-two little puzzles.<br>おやこで あそぼう。すきな しゅうから はじめてね。</div><img src="jack.png" alt="Jack Ball"></section>
+<nav id="tabs" aria-label="Weeks"></nav><article id="game"><div class="row"><small id="label"></small><button id="print">Print / いんさつ</button></div><div id="panel" aria-live="polite"><h2 id="en"></h2><div id="jp" lang="ja"></div><div id="art"></div></div><div id="opts"></div><div id="result" role="status"></div><button id="next" hidden></button></article>
+<details><summary>For grown-ups / おうちの方へ</summary><p id="extra"></p>Try one theme each week or play at your own pace. Read aloud and allow time to think. No timer or sign-up. / 週に１テーマが目安です。答えを急がず、一緒に考えてください。</details>
+<footer><button id="all">Print all 8 weeks / ８週分を印刷</button><p>No charge or renewal. Only a play date and daily progress flags are stored locally for activity counts. No answers sent. / 登録・課金なし。利用日の記録と開始・完了の印だけを端末に保存。回答は送信しません。</p><a href="../privacy.html">Privacy</a> · <button id="reset">Clear local record / 記録を消す</button></footer><div id="paper"></div><noscript>Enable JavaScript to play. JavaScriptを有効にしてください。</noscript>
+<script src="games.js"></script><script>
+const el=id=>document.getElementById(id),key='jbclub.v1',day=new Date().toDateString(),route=location.pathname.split('/').pop(),hash=location.hash.slice(1);
+let state,track=true,event='',w=0,q=0,won=false;
+try{state=JSON.parse(localStorage.getItem(key)||'{}');if(state.day!==day){event=state.day?'return':'first';state={day};localStorage.setItem(key,JSON.stringify(state))}}catch{track=false;state={day}}
+function go(kind){try{sessionStorage.setItem('jbCount',kind)}catch{}location.replace(kind+'.html#'+w+'-'+q)}
+function mark(k){if(!track||state[k])return false;try{state[k]=true;localStorage.setItem(key,JSON.stringify(state));return true}catch{return false}}
+function select(i,j=0){
+ w=i;q=j;won=false;let a=weeks[w],g=a[4+q];[...el('tabs').children].forEach((b,n)=>{b.className=w===n?'active':'';b.setAttribute('aria-pressed',w===n)});
+ el('label').textContent='WEEK '+(w+1)+'   /   '+(q+1)+' of 4';el('extra').textContent=a[2]+' '+a[3];el('en').textContent=g[0];el('jp').textContent=g[1];el('art').textContent=g[2];el('opts').replaceChildren();el('next').hidden=true;el('result').textContent='';
+ g[3].split('|').forEach((v,n)=>{const b=document.createElement('button');b.textContent=v;b.onclick=()=>{if(won)return;const good=n===g[4];if(mark('started')){sessionStart(good);return}feedback(good)};el('opts').append(b)})
+}
+function sessionStart(ok){try{sessionStorage.setItem('jbTransition',ok?'yes':'retry');go('start')}catch{feedback(ok)}}
+function feedback(ok){
+ if(!ok){el('result').textContent='Try again!　もういちど！';return}
+ won=true;el('result').textContent='★ '+weeks[w][4+q][5];el('opts').querySelectorAll('button').forEach(b=>b.disabled=true);
+ el('next').hidden=false;el('next').textContent=q<3?'Next / つぎへ':'Finish / ゴール！';el('next').onclick=()=>{if(q<3)select(w,q+1);else if(mark('finished'))go('finish');else finish()}
+}
+function finish(){el('label').textContent='WEEK '+(w+1)+'   /   4 of 4';el('en').textContent='You did it!';el('jp').textContent='４もん できたね！';el('art').textContent='★ ★ ★ ★';el('opts').replaceChildren();el('result').textContent=weeks[w][2]+' '+weeks[w][3];el('next').hidden=false;el('next').textContent='Another week / ほかの あそび';el('next').onclick=()=>select((w+1)%8)}
+function sheets(arr){el('paper').innerHTML=arr.map(a=>'<main><strong>JACK BALL　 /　 '+a[0]+'　'+a[1]+'</strong><p>Circle one answer.　こたえに まるを つけよう。</p>'+a.slice(4).map((g,i)=>'<h2>'+(i+1)+'. '+g[0]+'</h2><p>'+g[1]+'</p><div>'+g[2]+'　 /　 '+g[3].split('|').join('　　 ')+'</div>').join('')+'<aside>'+a[2]+' '+a[3]+'</aside><small>Answers / こたえ　'+a.slice(4).map((g,i)=>(i+1)+'. '+g[3].split('|')[g[4]]).join('　')+'</small></main>').join('');window.print()}
+weeks.forEach((a,i)=>{const b=document.createElement('button');b.innerText='0'+(i+1)+'  '+a[0]+'\n'+a[1];b.onclick=()=>select(i);el('tabs').append(b)})
+el('print').onclick=()=>sheets([weeks[w]]);el('all').onclick=()=>sheets(weeks);el('reset').onclick=()=>{try{localStorage.removeItem(key);sessionStorage.removeItem('jbTransition')}catch{}track=false;el('reset').textContent='Cleared / 消去しました'};
+const source=new URLSearchParams(location.search).get('utm_source');
+if(event)go(event+(['youtube','instagram','facebook'].includes(source)?'-'+source:''));else{
+ const valid=/^[0-7]-[0-3]$/.test(hash);select(valid?+hash[0]:0,valid?+hash[2]:0);
+ if(route==='start.html'&&valid){try{let r=sessionStorage.getItem('jbTransition');sessionStorage.removeItem('jbTransition');if(r)feedback(r==='yes')}catch{}}
+ if(route==='finish.html'&&valid&&state.finished)finish();
+ if(route){
+ let counted=false;try{counted=sessionStorage.getItem('jbCount')+'.html'===route;sessionStorage.removeItem('jbCount')}catch{}
+ if(counted){const m=document.createElement('script');m.src='https://static.cloudflareinsights.com/beacon.min.js';m.setAttribute('data-cf-beacon',"{\"token\": \"bbfc2c8782e74e77b746c18a34a7ab49\"}");document.head.append(m)}
+ if(route==='start.html'||route==='finish.html')el('game').scrollIntoView()
+}
+}
+</script></html>

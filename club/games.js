@@ -20,3 +20,26 @@ const weeks=[
 ['Which one makes its own light?','じぶんで ひかるのは？','🌙　🌍　☀️','Moon つき|Earth ちきゅう|Sun たいよう',2,'Moonlight is reflected sunlight.　つきは たいようの ひかりを はねかえすよ。'],
 ['Count down. What comes just before liftoff at zero?','０で はっしゃ！ その ひとつ まえは？','５ ４ ３ ２ ？ ０','1|3|2',0,'Two, one, zero.　２、１、０。はっしゃ！ 🚀']]]
 
+;
+weeks.push(
+['Secret boxes','はこの ひみつ','Hide a toy under a cup. Take turns giving clues.','おもちゃを かくして、ひんとを だそう。',
+['The kitten is not in the first or last box. Where is it?','こねこは はしっこには いないよ。どこかな？','①　②　③','①|②|③',1,'Only the middle box is left.　まんなかだけ のこるよ。'],
+['Which box comes next?','つぎの はこは？','🎁 📦 📦 🎁 📦 ？','📦|🎁|🧺',0,'One gift, two boxes.　おくりもの１つ、はこ２つ。'],
+['Two boxes hold two bells each. How many bells?','はこが２つ。すずが２つずつ。ぜんぶで？','📦 🔔🔔　📦 🔔🔔','2|3|4',2,'2 + 2 = 4.　２つずつで４つ。'],
+['A and C are empty. Which box rattles?','ＡとＣは からっぽ。すずが なるのは？','A　 B　 C','B|A|C',0,'The bell must be in B.　すずは Ｂの なか。']],
+['Tiny tracks','あしあとの なぞ','Make a trail with paper arrows. Walk it together.','かみの やじるしで みちを つくろう。',
+['Who usually leaves a trail without footprints?','あしあとを つけずに すすむのは？','🐈　🐕　🐍','Cat ねこ|Snake へび|Dog いぬ',1,'Snakes slide without legs.　へびには あしが ないね。'],
+['Two birds stand on both feet. How many feet touch the ground?','とりが２わ。りょうあしで たつと あしは いくつ？','🐦　🐦','2|6|4',2,'2 + 2 = 4.　１わに２ほんずつ。'],
+['Start at the duck. Follow → → ←. Where are you?','あひるから みぎ、みぎ、ひだり。どこかな？','🦆　🌱　🐸','🌱|🐸|🦆',0,'You came back to the sprout.　ふたばに もどったよ。'],
+['Which way does the next paw point?','つぎの むきは どっち？','↑ ↑ → ↑ ↑ ？','↓|→|↑',1,'Two up, one right.　うえ２つ、みぎ１つ。']],
+['Shadow lab','かげの じっけん','Use a flashlight and a toy to make a big shadow on a wall.','かいちゅうでんとうと おもちゃで かべに かげを つくろう。',
+['Which blocks the most light?','ひかりを いちばん さえぎるのは？','🔦　→　？','Air くうき|Clear glass とうめいな がらす|Book ほん',2,'A closed book blocks most light.　とじた ほんは ひかりを とおしにくいよ。'],
+['The lamp is on the left. Which way does the shadow fall?','ひだりから てらすと、かげは どっち？','🔦 → 🧸','→|←|↑',0,'The toy blocks the light.　ひかりが とどかない みぎがわ。'],
+['Which silhouette matches a round ball?','まるい ぼおるの かげは どれ？','⚽','■|●|▲',1,'A ball makes a round shadow.　まるい かげだよ。'],
+['Keep the lamp and wall still. Move the toy closer to the lamp. What happens to its shadow?','かべと あかりは そのまま。おもちゃを あかりに ちかづけると？','🔦　← 🧸　┃','Smaller ちいさく|Same おなじ|Bigger おおきく',2,'It blocks a wider fan of light.　ひろい はんいの ひかりを さえぎるよ。']],
+['Rainy day','あめの ひ','Draw a puddle before and after the sun comes out.','おひさまが でる まえと あとの みずたまりを かこう。',
+['Which keeps the rain off your head?','あめの ひに あたまを ぬらさないのは？','🌧️','☂️|🥄|🧦',0,'The umbrella sends water to the sides.　かさの はしに みずが ながれるよ。'],
+['Three drops join two. How many drops did we count?','３つぶと２つぶ。かぞえた しずくは？','💧💧💧 ＋ 💧💧','4|5|6',1,'3 + 2 = 5.　５つぶだね。'],
+['Where will a puddle usually dry faster on the same warm day?','おなじ ひ、どっちが はやく かわくかな？','☀️　🌳','Shade ひかげ|Sun ひなた',1,'Warm water evaporates faster.　あたたまると みずは じょうはつ しやすいよ。'],
+['Water in a tray freezes. What do you get?','みずが こおると なにに なる？','💧 → ❄️','Sand すな|Milk ぎゅうにゅう|Ice こおり',2,'Frozen water is ice.　こおりの もとは みずだよ。']])
+
