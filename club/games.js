@@ -1,0 +1,22 @@
+const weeks=[
+['Firefly garden','ほたるの にわ','Make up a rhythm together. Let your child lead.','おやこで リズムを つくって、まねっこしよう。',
+['How many more lights make six?','あと いくつで ６つに なる？','● ● ● ● ○ ○','1|2|3',1,'4 + 2 = 6.　あと２つだね。'],
+['Two tiny claps, one big clap. What comes next?','ちいさく２かい、おおきく１かい。つぎは？','· · ●　· · ?','●|·|··',0,'Every third clap is big.　３かいめは おおきく！'],
+['Which group has fewer lights?','ひかりが すくないのは？','A ●●●　 B ●●　 C ●●●','C|A|B',2,'Two is less than three.　２つは ３つより すくないね。'],
+['Start on 2. Hop right twice, then left once.','２から みぎに２かい、ひだりに１かい。どこかな？','1　2　3　4　5','1|3|4',1,'2 → 3 → 4 → 3.　３に もどったよ。']],
+['Animal detectives','どうぶつ たんてい','Move like an animal. Can your partner guess which one?','どうぶつの うごきを まねして あてっこしよう。',
+['Who left these webbed footprints?','みずかきの ある あしは だれ？','🦆　🐈　🐇','Cat ねこ|Duck あひる|Rabbit うさぎ',1,'A duck pushes water with webbed feet.　みずかきで みずを おすよ。'],
+['Two rabbits. How many ears in all?','うさぎが ２ひき。みみは あわせて いくつ？','🐇　🐇','4|6|2',0,'Two ears each.　２つずつで ４つだね。'],
+['Which animal belongs in both groups?','とべて、およげるのは どれ？','🦋　🐟　🦢','Fish さかな|Butterfly ちょう|Swan はくちょう',2,'Swans have wings and webbed feet.　つばさと みずかきが あるよ。'],
+['The fox and bear swap places. Who is on the left now?','きつねと くまが こうたい。ひだりは だれ？','🦊　🐰　🐻','🐰|🐻|🦊',1,'🐻　🐰　🦊　The rabbit stayed put.　うさぎは まんなか。']],
+['Rainbow workshop','にじの こうぼう','Draw a two-shape pattern. Hide one shape and guess it.','かたちを ならべて かこう。ひとつ かくして あてよう。',
+['What shape comes next?','つぎの かたちは？','▲ ● ● ▲ ● ● ?','●|■|▲',2,'Triangle, circle, circle.　さんかく、まる、まるの くりかえし。'],
+['Mix yellow and blue paint. What color do you usually get?','きいろと あおの えのぐを まぜると？','🟡 ＋ 🔵','Green みどり|Pink ももいろ|White しろ',0,'The paints usually make green.　ふつうは みどりに なるよ。'],
+['Which shape has no corners?','かどが ないのは？','▲　●　■','▲|●|■',1,'A circle is round all the way around.　まるには かどが ないよ。'],
+['Finish the mirror pattern.','かがみみたいに なるのは？','▲ ● ■ ｜ ■ ● ?','●|■|▲',2,'The ends match.　りょうはしが さんかくだね。']],
+['Moon mission','つきの たんけん','Plan a route across the room. Take turns giving directions.','おへやで みちあんない。こうたいで ためそう。',
+['Which way should Jack move to reach the rocket?','ろけっとは どっち？','🌍　●　🚀','→|←|↑',0,'The rocket is on the right.　みぎだよ。'],
+['Five stars. Two hide behind a cloud. How many can you see?','ほしが ５つ。２つ かくれたら いくつ みえる？','★ ★ ★ ★ ★　☁','2|3|4',1,'5 − 2 = 3.　みえるのは ３つ。'],
+['Which one makes its own light?','じぶんで ひかるのは？','🌙　🌍　☀️','Moon つき|Earth ちきゅう|Sun たいよう',2,'Moonlight is reflected sunlight.　つきは たいようの ひかりを はねかえすよ。'],
+['Count down. What comes just before liftoff at zero?','０で はっしゃ！ その ひとつ まえは？','５ ４ ３ ２ ？ ０','1|3|2',0,'Two, one, zero.　２、１、０。はっしゃ！ 🚀']]]
+
