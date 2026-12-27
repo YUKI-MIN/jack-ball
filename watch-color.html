@@ -16,8 +16,22 @@
 <p lang="ja">どうがが なくても あそべるよ。つくえを とんとん。きこえた かずだけ ことりを ぬろう。つぎは ふたつの コップで おもちゃを かくしてみよう！</p></article>
 <img src="playcard.png" width="450" style="height:auto" alt="Five birds to count and two gift boxes to color"></main>
 <section><h2>Watch with Jack　/　どうがで あそぼう</h2>
-<p>① Peekaboo! Which Box Is the Kitten In?　こねこは どっち？</p>
-<p>② Can You Count the Bird’s Landings?　なんかい とまった？</p>
-<p>Coming soon / まもなくこうかい　<a href="https://www.youtube.com/@JackBallStories/shorts">Jack Ball on YouTube ↗</a></p>
+<p>① Peekaboo! Which Box Is the Kitten In?　こねこは どっち？<br><span data-video="1ocPwKVw5pA" data-start="2027-01-10T17:00:00-07:00">Jan 10, 5 pm Phoenix / にほん 1がつ11にち あさ9じ こうかいよてい</span></p>
+<p>② Can You Count the Bird’s Landings?　なんかい とまった？<br><span data-video="YLg01LsG2B4" data-start="2027-01-11T19:00:00-07:00">Jan 11, 7 pm Phoenix / にほん 1がつ12にち あさ11じ こうかいよてい</span></p>
+<p><a href="https://www.youtube.com/@JackBallStories/shorts">Jack Ball on YouTube ↗</a></p>
+<script>
+function showVideos(){
+  for(const item of document.querySelectorAll('[data-video]')){
+    if(Date.now()<Date.parse(item.dataset.start))continue;
+    const a=document.createElement('a');
+    a.href='https://www.youtube.com/shorts/'+item.dataset.video;
+    a.textContent='Watch on YouTube / どうがを みる ↗';
+    item.replaceWith(a);
+  }
+}
+showVideos();
+document.addEventListener('visibilitychange',showVideos);
+setInterval(showVideos,15000);
+</script>
 <details><summary>Video answers / どうがの こたえ</summary><p>① Right / みぎ　② Four / よんかい。さいごは じゃっくが ねている とき！</p></details></section>
 <footer><a href="tracks.html">Next game / だれの あしあと？ →</a>　<a href="privacy.html">Privacy</a></footer></html>
