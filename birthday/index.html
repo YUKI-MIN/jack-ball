@@ -24,4 +24,4 @@ const form=document.querySelector('form'),field=document.querySelector('textarea
 form.onchange=()=>result.hidden=true;
 form.onsubmit=e=>{e.preventDefault();let choices=Array.from(form.querySelectorAll('select'),s=>s.value);field.value='Hello Jack Ball! Could you confirm availability, delivery time and price for a birthday story? '+choices.join(' / ')+'.';result.hidden=false;btn.textContent='Copy message';field.focus()};
 btn.onclick=async()=>{field.select();try{await navigator.clipboard.writeText(field.value);btn.textContent='Copied!'}catch{btn.textContent='Select text and copy manually'}};
-</script></html>
+</script><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "bbfc2c8782e74e77b746c18a34a7ab49"}'></script></html>
