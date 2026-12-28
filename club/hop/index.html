@@ -1,0 +1,26 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Ice Hop | Jack Ball Play Club</title>
+<style>
+*{box-sizing:border-box}body{background:#102641;color:#fff;font:700 17px system-ui;text-align:center;margin:0}main{max-width:550px;margin:auto;padding:18px}header{display:flex;justify-content:space-between;color:#ffdc91;letter-spacing:2px;font-size:14px}section{background:linear-gradient(#0e214532,transparent),url(ice.webp) center 49%/cover;height:min(50svh,440px);border-radius:28px;position:relative;margin:15px 0;overflow:hidden}img{width:39%;height:40%;object-fit:contain;position:absolute;bottom:9%;left:6%;object-position:center bottom}#bird{left:55%;transform:scaleX(-1)}p{margin:0;background:#112543e8;border-radius:18px;position:absolute;inset:5% 5% auto;padding:13px;font-size:clamp(15px,4vw,21px)}span{color:#ffe4a0;display:block;font-size:.84em}button{font:inherit;font-size:22px;border:none;color:#102641;background:#ffcf69;border-radius:17px;min-width:25%;margin:5px;padding:14px;cursor:pointer}button:disabled{opacity:.42}footer button{background:none;color:#bfeafa;font-size:16px}a{color:white}small{display:block;color:#afe8ef;margin:12px}
+</style><main><header>JACK BALL • PLAY CLUB <b id="score"></b></header><section><p aria-live="polite" id="q"></p><img id="jack" src="20.png" alt="Jack"><img id="bird" src="12.png" alt="ペンギン"></section><div id="opts"></div><footer><button id="again">↻ もういちど / Replay</button></footer><a href="https://yuki-min.github.io/jack-ball/club/">Play Club にもどる</a></main>
+<script>
+const $=id=>document.getElementById(id), rounds=[[0,1,0],[1,0,1,1,0],[0,1,1,0,1,0,0]],pose=(el,k)=>$(el).src=k+'.png',say=(a,b)=>$('q').innerHTML=a+'<span>'+b+'</span>'
+let n=0,timers=[]
+function button(label,fn){let b=document.createElement('button');b.textContent=label;b.onclick=fn;$('opts').append(b)}
+function play(){
+ timers.forEach(clearTimeout);timers=[];$('opts').replaceChildren();$('again').hidden=false
+ const who=n===1?'ペンギン':'ジャック',seq=rounds[n],ans=seq.filter(x=>x===Number(n===1)).length
+ $('score').textContent=(n+1)+' / 3';pose('jack',20);pose('bird',12)
+ say(who+'は なんかい とぶ？','Count '+(n===1?'the penguin':'Jack')+'’s jumps!')
+ seq.forEach((v,j)=>timers.push(setTimeout(()=>{
+ let el=v?'bird':'jack';pose(el,v?15:22)
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)$(el).animate([{bottom:'9%'},{bottom:'29%',offset:.46},{bottom:'9%'}],590)
+ timers.push(setTimeout(()=>pose(el,v?12:20),590))
+ },1600+920*j)))
+ timers.push(setTimeout(()=>{for(let a=ans-1;a<=ans+1;a++)button(a,()=>{
+ if(a!==ans){pose('jack',4);say('おしい！ '+who+'だけ かぞえよう','Try again or tap Replay');return}
+ pose('jack',31);say('せいかい！ '+ans+'かい とんだよ',seq.map(v=>v===Number(n===1)?'★':'·').join('　'));$('opts').replaceChildren();$('again').hidden=true
+ button(n===2?'もういちど / Play again':'つぎへ / Next',()=>{n=(n+1)%3;play()})
+ })},1600+920*seq.length))
+}
+$('again').onclick=play;$('again').hidden=true;say('ジャンプを かぞえよう！','Ice Hop • 3 rounds');button('あそぶ / Play',play)
+</script></html>
