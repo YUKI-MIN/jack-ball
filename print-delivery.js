@@ -20,7 +20,7 @@
   note.textContent=prefix;
   for (const a of links) {
     const file=a.href.split('/').pop();
-    const match=/^(JackBall-Color|Watch-Color|tracks|shadows|boxes|shapes|arrows|kitten-maze|fish-pattern)-(A4|Letter)\.pdf$/.exec(file);
+    const match=/^(JackBall-Color|Watch-Color|tracks|shadows|boxes|shapes|arrows|kitten-maze|fish-pattern|five|memory|kana)-(A4|Letter)\.pdf$/.exec(file);
     if (!match) continue;
     const fallback=a.href;
     a.href=new URL('print-pdf/'+file,root);
@@ -29,7 +29,7 @@
       if (e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||e.button!==0) return;
       e.preventDefault();
       if(busy.has(file))return;
-      busy.add(file);
+      busy.add(file);a.after(note);
       note.textContent=prefix+'Getting PDF… / よみこみちゅう';
       try {
         const res=await fetch(a.href,{credentials:'omit',signal:AbortSignal.timeout(20000)});
@@ -53,7 +53,7 @@
         }
       }catch{
         const retry=document.createElement('a');retry.href=fallback;
-        retry.textContent='Get PDF from GitHub / 予備リンクから取得';
+        retry.textContent='Open PDF directly / PDFをひらく';
         note.textContent=prefix;note.append(retry);
       }finally{busy.delete(file)}
     });
