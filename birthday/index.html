@@ -49,4 +49,4 @@ function update(){
 document.getElementById('copy').onclick=async()=>{try{await navigator.clipboard.writeText(notes.value);notice.textContent='Copied. Paste into your email and send. / コピーしました。メールに貼って送信してください。'}catch{notes.focus();notes.select();notice.textContent='Select Copy or press Ctrl/Cmd+C. / 選択した本文をコピーしてください。'}};
 contact.onclick=()=>notice.textContent='Send in your email app to finish. / メール画面で送信してください。';
 save.onclick=()=>{const a=document.createElement('a');a.href='data:text/plain;charset=utf-8,'+encodeURIComponent(notes.value);a.download='JackBall-draft.txt';a.click()}
-</script></html>
+</script><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "bbfc2c8782e74e77b746c18a34a7ab49"}'></script></html>
