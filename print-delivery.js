@@ -16,7 +16,7 @@
   note.setAttribute('role','status');
   note.style.cssText='font:600 15px/1.6 system-ui;color:#065749;background:white;border-radius:10px;text-align:center';
   links.at(-1).after(note);
-  const prefix=internal?'TEST · 集計対象外　':'';
+  const prefix='';
   note.textContent=prefix;
   for (const a of links) {
     const file=a.href.split('/').pop();
