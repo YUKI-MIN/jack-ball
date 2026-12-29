@@ -20,7 +20,7 @@
   note.textContent=prefix;
   for (const a of links) {
     const file=a.href.split('/').pop();
-    const match=/^(JackBall-Color|Watch-Color|tracks|shadows|boxes|shapes|arrows|kitten-maze|fish-pattern|five|memory|kana)-(A4|Letter)\.pdf$/.exec(file);
+    const match=/^(JackBall-Color|Watch-Color|tracks|shadows|boxes|shapes|arrows|kitten-maze|fish-pattern|five|memory|kana|share|pattern|missing|bridge|map|clock)-(A4|Letter)\.pdf$/.exec(file);
     if (!match) continue;
     const fallback=a.href;
     a.href=new URL('print-pdf/'+file,root);
