@@ -10,7 +10,7 @@
     internal ||= localStorage.getItem(key)==='yes';
   } catch { /* URL exclusion still works. */ }
   const sent=new Set(), busy=new Set();
-  const links=[...document.links].filter(a=>a.href.startsWith('https://github.com/YUKI-MIN/jack-ball/releases/download/printables-v1/'));
+  const links=[...document.links].filter(a=>a.href.startsWith(new URL('print-pdf/',root).href)||a.href.startsWith('https://github.com/YUKI-MIN/jack-ball/releases/download/printables-v1/'));
   if (!links.length) return;
   const note=document.createElement('div');
   note.setAttribute('role','status');
@@ -20,7 +20,7 @@
   note.textContent=prefix;
   for (const a of links) {
     const file=a.href.split('/').pop();
-    const match=/^(JackBall-Color|Watch-Color|tracks|shadows|boxes|shapes|arrows)-(A4|Letter)\.pdf$/.exec(file);
+    const match=/^(JackBall-Color|Watch-Color|tracks|shadows|boxes|shapes|arrows|kitten-maze|fish-pattern)-(A4|Letter)\.pdf$/.exec(file);
     if (!match) continue;
     const fallback=a.href;
     a.href=new URL('print-pdf/'+file,root);
@@ -41,12 +41,13 @@
         document.body.append(save);save.click();save.remove();
         setTimeout(()=>URL.revokeObjectURL(save.href),60000);
         note.textContent=prefix+'PDF ready / PDFを よみこみました';
-        if(!internal && e.isTrusted && !sent.has(file)) {
+        const probe=query.get('qa')==='receipt' && file==='kitten-maze-A4.pdf';
+        if((!internal || probe) && e.isTrusted && !sent.has(file)) {
           sent.add(file);
           const frame=document.createElement('iframe');
           frame.title='PDF · '+match[2];frame.dataset.printReceipt=file;
           frame.style.cssText='border:none;width:100%;height:32px;display:block';
-          frame.src=new URL('print-ok/'+file.replace('.pdf','.html'),root);
+          frame.src=new URL((probe?'print-qa/':'print-ok/')+file.replace('.pdf','.html'),root);
           note.append(frame);
           setTimeout(()=>frame.remove(),10000);
         }

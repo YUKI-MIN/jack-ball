@@ -13,3 +13,5 @@ https://yuki-min.github.io/jack-ball/watch-color.html
 https://yuki-min.github.io/jack-ball/club/
 https://yuki-min.github.io/jack-ball/club/hop/
 https://yuki-min.github.io/jack-ball/club/star/
+https://yuki-min.github.io/jack-ball/kitten-maze.html
+https://yuki-min.github.io/jack-ball/fish-pattern.html
