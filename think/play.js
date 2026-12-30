@@ -13,12 +13,14 @@ function dots(done){
  return '<div class="row">'+Array.from({length:5},(_,i)=>'<span class="dot '+(sets[step].includes(i)?'':done?'added':'empty')+'"></span>').join('')+'</div>'
 }
 function win(text){
+ if(step===3)globalThis.jbGameEvent?.(game,'finish');
  locked=true;feedback.textContent='★ Nice work! やったね！ '+text;
  next.hidden=false;next.textContent=step===3?'Finish / おしまい':'Next / つぎへ';
 }
 function option(html,fn,cls='pick'){
  const b=document.createElement('button');b.className=cls;b.innerHTML=html;
- b.onclick=()=>{if(locked||b.disabled)return;
+ b.onclick=event=>{if(locked||b.disabled)return;
+ if(step<4 && (cls==='pick'||cls==='card'))globalThis.jbGameEvent?.(game,'start',event);
  if(fn(b)){b.classList.add('right')}else{b.classList.add('wrong');feedback.textContent=game==='five'?'Count the empty boxes / あいている はこを かぞえよう':game==='memory'?'Look again / もういちど みよう':'Say it slowly / ゆっくり いってみよう'}};
  row.append(b)
 }

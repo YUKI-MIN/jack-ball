@@ -7,9 +7,10 @@ function start(i){g=i;r=0;reset();tabs.forEach((t,j)=>t.setAttribute('aria-press
 function reset(){apples=[0,0];move=0;covered=false;render()}
 function choice(label,fn,css='pick'){
  const b=document.createElement('button');b.className=css;b.innerHTML=label;
- b.onclick=()=>{if(!done)fn(b)};choices.append(b)
+ b.onclick=event=>{if(!done){if(css!=='go')globalThis.jbGameEvent?.(["share","pattern","missing","bridge","map","clock"][g],'start',event);fn(b)}};choices.append(b)
 }
 function win(text){
+ if(r+1===counts[g])globalThis.jbGameEvent?.(["share","pattern","missing","bridge","map","clock"][g],'finish');
  done=true;msg.textContent='★ Nice work! やったね！ '+text;next.hidden=false;
  next.textContent=r+1<counts[g]?'Next / つぎへ':g===5?'Play again / はじめから':'Next game / つぎの あそび'
 }
