@@ -10,7 +10,7 @@ function choice(label,fn,css='pick'){
  b.onclick=()=>{if(!done)fn(b)};choices.append(b)
 }
 function win(text){
- done=true;msg.textContent='★ '+text;next.hidden=false;
+ done=true;msg.textContent='★ Nice work! やったね！ '+text;next.hidden=false;
  next.textContent=r+1<counts[g]?'Next / つぎへ':g===5?'Play again / はじめから':'Next game / つぎの あそび'
 }
 function ask(items,answer,yes,no,format=x=>x,css='pick'){
@@ -54,5 +54,5 @@ function render(){
  }
 }
 next.onclick=()=>{if(!done)return;if(++r===counts[g])start((g+1)%6);else reset()};
-el('again').onclick=()=>start(g);tabs.forEach((t,i)=>t.onclick=()=>start(i));start(0)
+el('again').onclick=()=>start(g);tabs.forEach((t,i)=>t.onclick=()=>start(i));start(Math.max(0,["share","pattern","missing","bridge","map","clock"].indexOf(typeof location==="undefined"?"":location.hash.slice(1))))
 })();

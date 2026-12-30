@@ -13,7 +13,7 @@ function dots(done){
  return '<div class="row">'+Array.from({length:5},(_,i)=>'<span class="dot '+(sets[step].includes(i)?'':done?'added':'empty')+'"></span>').join('')+'</div>'
 }
 function win(text){
- locked=true;feedback.textContent=text;
+ locked=true;feedback.textContent='★ Nice work! やったね！ '+text;
  next.hidden=false;next.textContent=step===3?'Finish / おしまい':'Next / つぎへ';
 }
 function option(html,fn,cls='pick'){
