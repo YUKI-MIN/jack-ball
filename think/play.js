@@ -25,11 +25,11 @@ function option(html,fn,cls='pick'){
  row.append(b)
 }
 function show(){
- row.replaceChildren();next.hidden=true;feedback.textContent='';locked=false;
+ globalThis.jbFollow?.('game');row.replaceChildren();next.hidden=true;feedback.textContent='';locked=false;
  by('progress').textContent=step===4?'★ ★ ★ ★':(step+1)+' / 4';
  if(step===4){
  q.innerHTML='<h2>Well done! / よくできたね！</h2><div class="row"><img src="think/jack.png" alt="Jack"></div>';
- option('Play next game / つぎの あそび',()=>{start(games[(games.indexOf(game)+1)%3]);return true},'go');return
+ option('Play next game / つぎの あそび',()=>{start(games[(games.indexOf(game)+1)%3]);return true},'go');globalThis.jbFollow?.('game',game,row);return
  }
  if(game==='five'){
  const n=sets[step].length;

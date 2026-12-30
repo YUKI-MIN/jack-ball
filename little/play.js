@@ -11,7 +11,7 @@ function choice(label,fn,css='pick'){
 }
 function win(text){
  if(r+1===counts[g])globalThis.jbGameEvent?.(["share","pattern","missing","bridge","map","clock"][g],'finish');
- done=true;msg.textContent='★ Nice work! やったね！ '+text;next.hidden=false;
+ if(r+1===counts[g])globalThis.jbFollow?.('game',['share','pattern','missing','bridge','map','clock'][g],next);done=true;msg.textContent='★ Nice work! やったね！ '+text;next.hidden=false;
  next.textContent=r+1<counts[g]?'Next / つぎへ':g===5?'Play again / はじめから':'Next game / つぎの あそび'
 }
 function ask(items,answer,yes,no,format=x=>x,css='pick'){
@@ -19,7 +19,7 @@ function ask(items,answer,yes,no,format=x=>x,css='pick'){
 }
 function prompt(j,e,x){task.innerHTML='<h2 lang="ja">'+j+'</h2>'+e+row(x)}
 function render(){
- done=false;choices.replaceChildren();msg.textContent='';next.hidden=true;
+ globalThis.jbFollow?.('game');done=false;choices.replaceChildren();msg.textContent='';next.hidden=true;
  el('progress').textContent=(g+1)+' / 6  '+(counts[g]>1?' · '+(r+1)+' / '+counts[g]:'');
  if(g===0){
  const left=6-apples[0]-apples[1];

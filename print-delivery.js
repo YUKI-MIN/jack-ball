@@ -29,7 +29,7 @@
       if (e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||e.button!==0) return;
       e.preventDefault();
       if(busy.has(file))return;
-      busy.add(file);a.after(note);
+      globalThis.jbFollow?.('pdf');busy.add(file);a.after(note);
       note.textContent=prefix+'Getting PDF… / よみこみちゅう';
       try {
         const res=await fetch(a.href,{credentials:'omit',signal:AbortSignal.timeout(20000)});
@@ -41,7 +41,7 @@
         document.body.append(save);save.click();save.remove();
         setTimeout(()=>URL.revokeObjectURL(save.href),60000);
         note.textContent=prefix+'PDF ready / PDFを よみこみました';
-        const probe=query.get('qa')==='receipt' && file==='kitten-maze-A4.pdf';
+        globalThis.jbFollow?.('pdf',match[1],note);const probe=query.get('qa')==='receipt' && file==='kitten-maze-A4.pdf';
         if((!internal || probe) && e.isTrusted && !sent.has(file)) {
           sent.add(file);
           const frame=document.createElement('iframe');
