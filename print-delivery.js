@@ -44,6 +44,7 @@
         globalThis.jbFollow?.('pdf',match[1],note);const probe=query.get('qa')==='receipt' && file==='kitten-maze-A4.pdf';
         if((!internal || probe) && e.isTrusted && !sent.has(file)) {
           sent.add(file);
+          if(!probe)globalThis.jbGuideCount?.('pdf-'+file.slice(0,-4));
           const frame=document.createElement('iframe');
           frame.title='PDF · '+match[2];frame.dataset.printReceipt=file;
           frame.style.cssText='border:none;width:100%;height:32px;display:block';

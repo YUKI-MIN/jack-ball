@@ -28,6 +28,7 @@
    if(['staff','test','preview','qa'].some(k=>p.has(k))||location.hash==='#test'||/^(test|qa|staff|internal)$/i.test(p.get('utm_source')||''))return;
    try{if(localStorage.getItem('jb-print-operator-v1')==='yes')return}catch{return}
    }
+   if(!probe)globalThis.jbGuideCount?.(id);
    const frame=document.createElement('iframe');frame.hidden=true;frame.title='Link count';frame.dataset.gameReceipt=id;
    frame.src=new URL((probe?'yt-qa/':'yt-ok/')+id+'.html',base);document.body.append(frame);setTimeout(()=>frame.remove(),10000)
  }
