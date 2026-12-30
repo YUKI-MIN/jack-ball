@@ -1,0 +1,48 @@
+name: Publish Jack Ball static site
+on:
+  push:
+    branches: [main, pages-check]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: jack-ball-static-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check static site and game receipts
+        run: |
+          mkdir _public
+          git archive HEAD -- . ':!.github' | tar -x -C _public
+          cd _public
+          test -s index.html
+          test -s game-events.js
+          for game in five memory kana share pattern missing bridge map clock; do
+            for stage in start finish; do
+              grep -q "$game-$stage" "game-ok/$game-$stage.html"
+            done
+          done
+      - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main'
+        with:
+          path: _public
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - id: publish
+        uses: actions/deploy-pages@v4
