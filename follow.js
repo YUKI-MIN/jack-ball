@@ -21,6 +21,7 @@
  document.head.append(style);
  function track(id,e){
    if(!e.isTrusted||location.hostname!=='yuki-min.github.io'||! /^(game|pdf|club|guide|home)-(watch|channel)$/.test(id))return;
+   if(globalThis.jbGuideTest){e.preventDefault();globalThis.jbGuideCount(id);return}
    const probe=location.search==='?qa=yt-receipt';
    const p=new URLSearchParams(location.search);
    if(!probe){

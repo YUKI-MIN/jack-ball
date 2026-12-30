@@ -42,6 +42,7 @@
         setTimeout(()=>URL.revokeObjectURL(save.href),60000);
         note.textContent=prefix+'PDF ready / PDFを よみこみました';
         globalThis.jbFollow?.('pdf',match[1],note);const probe=query.get('qa')==='receipt' && file==='kitten-maze-A4.pdf';
+        if(globalThis.jbGuideTest&&e.isTrusted&&!sent.has(file)){sent.add(file);globalThis.jbGuideCount('pdf-'+file.slice(0,-4))}
         if((!internal || probe) && e.isTrusted && !sent.has(file)) {
           sent.add(file);
           if(!probe)globalThis.jbGuideCount?.('pdf-'+file.slice(0,-4));
